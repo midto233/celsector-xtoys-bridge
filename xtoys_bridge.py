@@ -37,7 +37,7 @@ XToys 用 Module 方式按固定偏移读，零解引用，所以切枪 / 读档
   python xtoys_bridge.py            # 自动找 CelSector.exe
   python xtoys_bridge.py <pid>
 
-改动历史与每处设计的原因 → 版本说明.md
+改动历史与每处设计的原因：见仓库提交记录。
 """
 import collections
 import ctypes
