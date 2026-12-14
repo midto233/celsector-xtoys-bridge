@@ -13,6 +13,7 @@
 | `启动桥接.bat`               | 双击入口。先检查上面 4 个 py 是否齐全，再挑一个可用的 Python 启动                                          |
 | `CelSector脚本-v17.2.json` | XToys 侧脚本。导入后读共享格子，按规则触发设备输出（volume / pattern / frequency）                        |
 | `requirements.txt`       | Python 依赖清单。只有一行 `numpy`，供 `pip install -r` 使用                                     |
+| `_runtime/`              | **只在一键包里**：内置 Python 3.12.10 + numpy 2.5.5，双击即用。源码包里没有这个文件夹                    |
 
 依赖是单向的：`ndscan` 是底座，`locate` 和 `chainfind` 依赖它，`xtoys_bridge` 依赖前三者。**四个 py 加 bat 必须成套使用，缺任意一个，bat 会直接报错退出。**
 
@@ -27,10 +28,12 @@
 
 - 建议 **Python 3.10 及以上，64 位**。实测环境为 Python 3.13。
 - 唯一第三方依赖是 **numpy**。其余模块均为标准库（`ctypes`、`msvcrt`、`struct`、`threading` 等）。
-- **仓库不带运行时**：没有内置 Python、没有内置 numpy，`启动桥接.bat` 只负责在系统里找一个能用的解释器。目标机没装 Python、或装了但缺 numpy，双击后会在控制台报错退出。
+- **源码包不含运行时**：`启动桥接.bat` 会先找同目录的 `_runtime`，没有才去系统里找一个能用的解释器。所以手动部署和改造前一样——目标机没装 Python、或装了但缺 numpy，双击后会在控制台报错退出。**一键包**已带 `_runtime`，不需要这一段，跳到「使用步骤」即可。
 - 安装 Python 时建议勾选 "Add Python to PATH"；即使没勾选，安装器附带的 **py launcher**（`py.exe`）通常也能被 bat 识别。
 
 ### 安装步骤（首次使用）
+
+也可以直接下载 Release 里的[一键整合包](https://github.com/midto233/celsector-xtoys-bridge/releases/latest/download/CelSector-XToys-Bridge-v17.2-%E4%B8%80%E9%94%AE%E6%95%B4%E5%90%88%E5%8C%85.zip)。
 
 1. 安装 Python 3.10+ 64 位，安装时勾选加入 PATH。
 2. 在本目录打开命令行，安装唯一依赖：
