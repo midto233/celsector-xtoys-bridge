@@ -15,6 +15,11 @@ rem prints "no game" and exits at once; this file only pauses.
 rem Errors during a running session still show a menu: R = retry, Q = quit.
 
 set "PY="
+rem Prefer the bundled runtime next to this file; fall back to a system Python.
+if exist "%~dp0_runtime\python.exe" (
+  "%~dp0_runtime\python.exe" -B -c "import numpy" >nul 2>&1
+  if not errorlevel 1 set "PY=%~dp0_runtime\python.exe"
+)
 if not defined PY for %%p in (python.exe) do if exist "%%~$PATH:p" set "PY=%%~$PATH:p"
 if not defined PY for %%p in (py.exe) do if exist "%%~$PATH:p" set "PY=%%~$PATH:p"
 if not defined PY goto :nopy
