@@ -33,7 +33,7 @@
 
 ### 安装步骤（首次使用）
 
-也可以直接下载 Release 里的[一键整合包](https://github.com/midto233/celsector-xtoys-bridge/releases/latest/download/CelSector-XToys-Bridge-v17.2-%E4%B8%80%E9%94%AE%E6%95%B4%E5%90%88%E5%8C%85.zip)。
+也可以直接下载 Release 里的[一键整合包](https://github.com/midto233/celsector-xtoys-bridge/releases/latest/download/CelSector-XToys-Bridge-v17.2_withPython.zip)。
 
 1. 安装 Python 3.10+ 64 位，安装时勾选加入 PATH。
 2. 在本目录打开命令行，安装唯一依赖：
